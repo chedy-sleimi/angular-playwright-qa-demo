@@ -1,12 +1,19 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common'; // Important pour le *ngIf
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true, // Angular moderne
+  imports: [CommonModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'my-qa-app';
+  // Variable pour afficher ou cacher le message
+  messageVisible = false;
+
+  envoyer(event: Event) {
+    event.preventDefault(); // Empêche de recharger la page
+    this.messageVisible = true; // Affiche le message de succès
+  }
 }
